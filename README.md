@@ -59,4 +59,99 @@ The project retrieves selected pages from the official Python documentation:
 3. Choose T4 GPU if available.
 4. Run all notebook cells in order.
 5. Wait for the documentation and AI models to load.
-6. Ask
+6. Ask questions using the interactive chatbot.
+
+### Installing Dependencies
+
+For a local Python environment, install the required packages:
+
+```bash
+pip install requests beautifulsoup4 sentence-transformers transformers accelerate torch
+```
+
+Then open the notebook in Jupyter Notebook or VS Code and execute the cells in order.
+
+## Example Questions
+
+Try asking the chatbot:
+
+- What is a Python variable?
+- What are Python functions?
+- What is the difference between a list and a tuple?
+- How does exception handling work in Python?
+- How do I import a module?
+- How can I convert a dictionary into JSON?
+
+## Project Workflow
+
+```text
+Official Python Documentation
+            |
+            v
+      Download Pages
+            |
+            v
+   Clean and Extract Text
+            |
+            v
+       Text Chunking
+            |
+            v
+   Generate Embeddings
+            |
+            v
+      User Question
+            |
+            v
+     Semantic Search
+            |
+            v
+ Retrieve Relevant Chunks
+            |
+            v
+       Qwen Model
+            |
+            v
+ Answer + Source Links
+```
+
+## Repository Structure
+
+```text
+Python-Documentation-AI-Assistant/
+│
+├── PYTHON_DOCUMENTATION.ipynb
+└── README.md
+```
+
+During notebook execution, the project also creates `python_docs_data.json`, which stores the extracted documentation chunks.
+
+## Notes and Limitations
+
+- An internet connection is required to download documentation pages and AI models.
+- The first run may take several minutes because documentation and models need to be downloaded and loaded.
+- Response time depends on the available hardware. GPU acceleration can improve generation speed.
+- The chatbot is limited to the documentation pages collected by the notebook.
+- Documentation downloads may fail if a page is temporarily unavailable or blocks the request.
+- AI-generated answers should be verified against the linked official documentation.
+
+## Future Improvements
+
+- Add more Python documentation pages.
+- Develop a web-based chatbot interface.
+- Add conversation history.
+- Improve information retrieval and answer accuracy.
+- Deploy the chatbot as an accessible web application.
+
+## Acknowledgements
+
+- [Python Official Documentation](https://docs.python.org/3/)
+- [Sentence Transformers](https://www.sbert.net/)
+- [Hugging Face Transformers](https://huggingface.co/docs/transformers/)
+- [Qwen2.5 Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)
+
+---
+
+**Project Name:** Python Documentation AI Assistant
+
+**Notebook:** `PYTHON_DOCUMENTATION.ipynb`
